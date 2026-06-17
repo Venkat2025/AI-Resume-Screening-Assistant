@@ -24,7 +24,7 @@ The application enables recruiters and hiring teams to search, analyze, and inte
 
 * Secure login system
 * User session management
-* Persistent user accounts
+* Persistent user accounts stored in SQLite
 
 ### Resume Processing
 
@@ -141,6 +141,7 @@ AI-Resume-Screening-Assistant/
 ├── scripts/
 │   ├── ingest_data.py
 │   ├── seed_metrics.py
+│   └── seed_user.py
 │
 ├── data/
 │
@@ -149,8 +150,6 @@ AI-Resume-Screening-Assistant/
 │   └── chat.html
 │
 ├── static/
-│
-├── local.db
 │
 ├── streamlit_dashboard.py
 │
@@ -212,16 +211,21 @@ RAG_TOP_K=4
 
 ---
 
-## Login
+## Create User
 
-Use the administrator account configured in the database.
+Before starting the application, create a user account.
 
-```text
-Username: admin
-Password: admin123
+```bash
+python -m scripts.seed_user --username your_username --password "your_password" --full-name "Your Name"
 ```
 
-You can modify credentials or create additional users directly in the database.
+Example:
+
+```bash
+python -m scripts.seed_user --username rakesh --password "rakesh123" --full-name "P Venkata Rakesh"
+```
+
+After successful execution, use the same credentials to log in to the application.
 
 ---
 
@@ -244,6 +248,28 @@ Expected Output:
 ```text
 Ingestion complete. Indexed resumes successfully.
 ```
+
+---
+
+## Seed Dashboard Metrics
+
+Populate the database with sample metrics for the Streamlit dashboard.
+
+```bash
+python -m scripts.seed_metrics
+```
+
+---
+
+## Application Setup Flow
+
+1. Configure environment variables
+2. Create a user account using `seed_user.py`
+3. Ingest resumes using `ingest_data.py`
+4. Seed dashboard metrics using `seed_metrics.py`
+5. Start the FastAPI application
+6. Start the Streamlit dashboard
+7. Log in using the created credentials
 
 ---
 
@@ -284,6 +310,8 @@ http://localhost:8501
 * Which candidates have AWS knowledge?
 * Show candidates with Data Science skills
 * Find candidates with relevant experience in AI/ML
+* Which candidate is best suited for a Python Developer role?
+* List candidates with strong analytical skills
 
 ---
 
@@ -318,4 +346,4 @@ http://localhost:8501
 
 **P Venkata Rakesh**
 
-Computer Science Engineer | Data Scientist | Generative AI Enthusiast
+Computer Science Engineer | AI/ML Engineer | Generative AI Enthusiast

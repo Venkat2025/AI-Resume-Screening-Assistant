@@ -23,7 +23,9 @@ def seed_user(username: str, password: str, full_name: str | None = None):
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Seed a user in the Azure SQL users table.")
+    parser = argparse.ArgumentParser(
+    description="Create a new user for the AI Resume Screening Assistant."
+)
     parser.add_argument("--username", required=True)
     parser.add_argument("--password", required=True)
     parser.add_argument("--full-name", default=None)
